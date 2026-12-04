@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { supabase } from '../../lib/supabaseClient.js'
 
 const AuthContext = createContext(null)
@@ -9,7 +9,7 @@ export function isProfileComplete(profile) {
   return Boolean(profile && profile.full_name && profile.full_name.trim() && profile.phone && profile.phone.trim())
 }
 
-// 2006-03-05  ->  05032006  (the student's first password)
+// 2006-03-05  ->  05032006  (the student's password)
 export function dobToPassword(iso) {
   const parts = String(iso || '').split('-')
   if (parts.length !== 3) return ''
@@ -19,8 +19,10 @@ export function dobToPassword(iso) {
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
+  const [membership, setMembership] = useState(null)
   const [loading, setLoading] = useState(true)
   const [profileLoading, setProfileLoading] = useState(false)
+  const [membershipLoading, setMembershipLoading] = useState(false)
 
   useEffect(() => {
     if (!supabase) {
@@ -56,7 +58,6 @@ export function AuthProvider({ children }) {
       if (data) {
         setProfile(data)
       } else {
-        // Safety net: create the profile if the database trigger did not
         const { data: created } = await supabase
           .from('profiles')
           .insert({ id: userId, full_name: metaName || '', email: userEmail })
@@ -73,7 +74,26 @@ export function AuthProvider({ children }) {
     }
   }, [userId, userEmail, metaName])
 
-  // details = the extra fields from the registration form
+  const loadMembership = useCallback(async () => {
+    if (!supabase || !userId) {
+      setMembership(null)
+      setMembershipLoading(false)
+      return
+    }
+    setMembershipLoading(true)
+    const { data } = await supabase
+      .from('institution_members')
+      .select('role, department_id, class_id, institution_id')
+      .eq('user_id', userId)
+      .maybeSingle()
+    setMembership(data || null)
+    setMembershipLoading(false)
+  }, [userId])
+
+  useEffect(() => {
+    loadMembership()
+  }, [loadMembership])
+
   async function signUp(email, password, details) {
     return supabase.auth.signUp({
       email,
@@ -117,7 +137,6 @@ export function AuthProvider({ children }) {
     return supabase.auth.updateUser({ password: newPassword, data: { password_changed: true } })
   }
 
-  // Only these two fields can be edited by the user
   async function updateProfile(fields) {
     const clean = {}
     if (fields.full_name !== undefined) clean.full_name = fields.full_name
@@ -136,8 +155,11 @@ export function AuthProvider({ children }) {
     session,
     user,
     profile,
+    membership,
     loading,
     profileLoading,
+    membershipLoading,
+    reloadMembership: loadMembership,
     signUp,
     isIdTaken,
     signIn,
