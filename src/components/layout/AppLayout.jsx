@@ -17,13 +17,13 @@ function getInitials(name, email) {
 
 export default function AppLayout() {
   const [open, setOpen] = useState(false)
-  const { user, profile, profileLoading, signOut } = useAuth()
+  const { user, profile, membership, profileLoading, signOut } = useAuth()
   const navigate = useNavigate()
 
-  const role = profile && profile.role_type ? profile.role_type : 'student'
+  const role = membership ? membership.role : 'pending'
   const displayName = profile && profile.full_name ? profile.full_name : user ? user.email : 'User'
   const classLine =
-    profile && profile.role_type === 'student'
+    role === 'student' && profile
       ? [
           profile.department,
           profile.year_of_study ? 'Year ' + profile.year_of_study : '',
@@ -67,7 +67,7 @@ export default function AppLayout() {
 
           <div className="flex items-center gap-1 sm:gap-2">
             <ThemeToggle />
-            <NotificationBell unread={0} />
+            <NotificationBell />
             <div className="ml-1 hidden text-right sm:block">
               <p className="max-w-[180px] truncate text-sm font-semibold text-ink-900">{displayName}</p>
               <p className="max-w-[180px] truncate text-xs text-ink-500">{user ? user.email : ''}</p>
