@@ -1,24 +1,25 @@
-export const ROLES = [
-  { id: 'student', label: 'Student' },
-  { id: 'faculty', label: 'Faculty' },
-  { id: 'incharge', label: 'Class In-charge' },
-  { id: 'hod', label: 'Head of Department' },
-  { id: 'management', label: 'College Management' },
-]
+export const ROLE_LABELS = {
+  student: 'Student',
+  faculty: 'Faculty',
+  incharge: 'Class In-charge',
+  hod: 'Head of Department',
+  management: 'College Management',
+  pending: 'Waiting for role',
+}
 
 export function roleLabel(id) {
-  const found = ROLES.find((r) => r.id === id)
-  return found ? found.label : id
+  return ROLE_LABELS[id] || id
 }
 
 const HOME = { title: 'Overview', items: [{ to: '/app', label: 'Dashboard', icon: 'home', end: true }] }
 
 const ACCOUNT = {
   title: 'Account',
-  items: [{ to: '/app/leave', label: 'Leave Requests', icon: 'inbox' }],
+  items: [{ to: '/app/profile', label: 'Profile', icon: 'user' }],
 }
 
 const SECTIONS = {
+  pending: [HOME, ACCOUNT],
   student: [
     HOME,
     {
@@ -45,7 +46,7 @@ const SECTIONS = {
     {
       title: 'Teaching',
       items: [
-        { to: '/app/my-classes', label: 'My Classes', icon: 'building' },
+        { to: '/app/subjects', label: 'Subjects', icon: 'book' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/assignments', label: 'Assignments', icon: 'tasks' },
         { to: '/app/submissions', label: 'Submissions', icon: 'inbox' },
@@ -66,8 +67,9 @@ const SECTIONS = {
     {
       title: 'My class',
       items: [
-        { to: '/app/classes', label: 'Classes and Subjects', icon: 'building' },
-        { to: '/app/students', label: 'Students', icon: 'users' },
+        { to: '/app/people', label: 'Students', icon: 'users' },
+        { to: '/app/classes', label: 'Classes and Sections', icon: 'building' },
+        { to: '/app/subjects', label: 'Subjects', icon: 'book' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/assignments', label: 'Assignments', icon: 'tasks' },
       ],
@@ -87,8 +89,9 @@ const SECTIONS = {
     {
       title: 'Department',
       items: [
-        { to: '/app/classes', label: 'Classes and Subjects', icon: 'building' },
-        { to: '/app/people', label: 'Faculty and Students', icon: 'users' },
+        { to: '/app/classes', label: 'Classes and Sections', icon: 'building' },
+        { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/people', label: 'People', icon: 'users' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/approvals', label: 'Approvals', icon: 'shield' },
       ],
@@ -108,7 +111,10 @@ const SECTIONS = {
       title: 'Institution',
       items: [
         { to: '/app/departments', label: 'Departments', icon: 'building' },
-        { to: '/app/people', label: 'People', icon: 'users' },
+        { to: '/app/classes', label: 'Classes and Sections', icon: 'layers' },
+        { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/people', label: 'People and Roles', icon: 'users' },
+        { to: '/app/activity', label: 'Activity Log', icon: 'chart' },
         { to: '/app/calendar', label: 'Academic Calendar', icon: 'calendar' },
         { to: '/app/approvals', label: 'Approvals', icon: 'shield' },
       ],
@@ -118,7 +124,6 @@ const SECTIONS = {
       items: [
         { to: '/app/announcements', label: 'Circulars and Updates', icon: 'bell' },
         { to: '/app/reports', label: 'Department Reports', icon: 'chart' },
-        { to: '/app/settings', label: 'Institution Settings', icon: 'settings' },
       ],
     },
     ACCOUNT,
@@ -126,43 +131,44 @@ const SECTIONS = {
 }
 
 export function getSections(role) {
-  return SECTIONS[role] || SECTIONS.student
+  return SECTIONS[role] || SECTIONS.pending
 }
 
-// Four shortcuts for the mobile bottom bar (the "More" button opens the full menu)
 const BOTTOM = {
+  pending: [
+    { to: '/app', label: 'Home', icon: 'home', end: true },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
+  ],
   student: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
-    { to: '/app/assignments', label: 'Work', icon: 'tasks' }, 
+    { to: '/app/assignments', label: 'Work', icon: 'tasks' },
     { to: '/app/materials', label: 'Notes', icon: 'book' },
     { to: '/app/announcements', label: 'Updates', icon: 'bell' },
   ],
   faculty: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
-    { to: '/app/assignments', label: 'Work', icon: 'tasks' },
-    { to: '/app/submissions', label: 'Review', icon: 'inbox' },
-    { to: '/app/announcements', label: 'Updates', icon: 'bell' },
+    { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
   ],
   incharge: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
-    { to: '/app/classes', label: 'Class', icon: 'building' },
-    { to: '/app/students', label: 'Students', icon: 'users' },
-    { to: '/app/announcements', label: 'Updates', icon: 'bell' },
+    { to: '/app/people', label: 'Students', icon: 'users' },
+    { to: '/app/classes', label: 'Classes', icon: 'building' },
   ],
   hod: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/classes', label: 'Classes', icon: 'building' },
+    { to: '/app/subjects', label: 'Subjects', icon: 'book' },
     { to: '/app/people', label: 'People', icon: 'users' },
-    { to: '/app/announcements', label: 'Updates', icon: 'bell' },
   ],
   management: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/departments', label: 'Depts', icon: 'building' },
     { to: '/app/people', label: 'People', icon: 'users' },
-    { to: '/app/announcements', label: 'Circulars', icon: 'bell' },
+    { to: '/app/activity', label: 'Activity', icon: 'chart' },
   ],
 }
 
 export function getBottomItems(role) {
-  return BOTTOM[role] || BOTTOM.student
+  return BOTTOM[role] || BOTTOM.pending
 }
