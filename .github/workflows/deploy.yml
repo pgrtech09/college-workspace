@@ -27,7 +27,7 @@ jobs:
           node-version: 20
 
       - name: Install packages
-        run: npm install --no-package-lock
+        run: npm install 
 
       - name: Build the website
         run: npm run build
