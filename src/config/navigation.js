@@ -15,7 +15,8 @@ const HOME = { title: 'Overview', items: [{ to: '/app', label: 'Dashboard', icon
 
 const ACCOUNT = {
   title: 'Account',
-  items: [{ to: '/app/profile', label: 'Profile', icon: 'user' }],
+  items: [{ to: '/app/leave', label: 'Leave Requests', icon: 'inbox' },
+        { to: '/app/class', label: 'My Class', icon: 'users' }],
 }
 
 const SECTIONS = {
@@ -133,8 +134,8 @@ export function getSections(role) {
 const BOTTOM = {
   student: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
-    { to: '/app/assignments', label: 'Work', icon: 'tasks' },
-    { to: '/app/materials', label: 'Notes', icon: 'book' },
+    { to: '/app/assignments', label: 'Work', icon: 'tasks' }, 
+    { to: '/app/class', label: 'Class', icon: 'users' },
     { to: '/app/announcements', label: 'Updates', icon: 'bell' },
   ],
   faculty: [
