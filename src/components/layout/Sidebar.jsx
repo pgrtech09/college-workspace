@@ -2,7 +2,9 @@ import { NavLink } from 'react-router-dom'
 import Logo from '../ui/Logo.jsx'
 import Icon from '../ui/Icon.jsx'
 
-export default function Sidebar({ sections, open, onClose, roleLabel }) {
+const BUILT = ['/app', '/app/profile']
+
+export default function Sidebar({ sections, open, onClose, roleLabel, onLogout }) {
   return (
     <>
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={onClose} />}
@@ -45,7 +47,7 @@ export default function Sidebar({ sections, open, onClose, roleLabel }) {
                   >
                     <Icon name={item.icon} className="h-5 w-5" />
                     <span className="flex-1">{item.label}</span>
-                    {item.to !== '/app' && (
+                    {!BUILT.includes(item.to) && (
                       <span className="rounded bg-ink-800 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-ink-400">
                         Soon
                       </span>
@@ -57,8 +59,17 @@ export default function Sidebar({ sections, open, onClose, roleLabel }) {
           ))}
         </nav>
 
-        <div className="border-t border-ink-800 p-4">
-          <NavLink to="/" className="text-sm font-medium text-ink-400 hover:text-white">
+        <div className="space-y-3 border-t border-ink-800 p-4">
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="w-full rounded-lg bg-ink-800 px-3 py-2 text-left text-sm font-medium text-ink-200 hover:bg-ink-700 hover:text-white"
+            >
+              Log out
+            </button>
+          )}
+          <NavLink to="/" className="block text-sm font-medium text-ink-400 hover:text-white">
             &larr; Back to website
           </NavLink>
         </div>
