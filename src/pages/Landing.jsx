@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon.jsx'
+import DashboardPreview from '../components/ui/DashboardPreview.jsx'
 
 const ROLES = [
   {
@@ -43,24 +44,21 @@ const FEATURES = [
   { icon: 'phone', title: 'Works on every device', text: 'Use it on desktop, tablet or phone, and install it later.' },
 ]
 
-const STEPS = [
-  { n: '1', title: 'Create your account', text: 'Sign up free with your email.' },
-  { n: '2', title: 'Join your college', text: 'Get your role, department and class.' },
-  { n: '3', title: 'Do everything in one place', text: 'Assignments, attendance, updates and approvals.' },
-]
+const FLOW = ['Create your account', 'Join your college', 'Do everything in one place']
 
 export default function Landing() {
   return (
     <>
+      {/* Hero */}
       <section className="relative overflow-hidden bg-white">
         <div className="absolute inset-x-0 top-0 -z-0 h-72 bg-gradient-to-b from-brand-50 to-white" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
+        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
             A PGR Tech product
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-            One College. One Platform.
+            One Campus. One Platform.
             <br />
             <span className="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">
               Every Action.
@@ -70,18 +68,52 @@ export default function Landing() {
             PGR WorkSphere brings students, faculty, in-charges, HODs and college management into one
             platform, so fewer things live in paperwork and scattered chats.
           </p>
+
           <div className="mt-9 flex justify-center">
             <Link to="/register" className="btn btn-primary px-6 py-3 text-base shadow-lift">
               Get started free <Icon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
+
+          <ol className="mx-auto mt-10 flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row sm:gap-2">
+            {FLOW.map((step, i) => (
+              <li key={step} className="flex items-center gap-2">
+                <span className="flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  {step}
+                </span>
+                {i < FLOW.length - 1 && (
+                  <Icon name="arrow" className="hidden h-4 w-4 text-ink-400 sm:block" />
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
+      {/* Dashboards preview */}
+      <section id="dashboards" className="scroll-mt-20 border-y border-ink-200 bg-ink-50">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight">One platform. Different dashboards.</h2>
+            <p className="mt-3 text-ink-500">
+              Everyone logs in to the same app and sees what matters for their role. Pick a role to see
+              what it looks like.
+            </p>
+          </div>
+          <div className="mt-10">
+            <DashboardPreview />
+          </div>
+        </div>
+      </section>
+
+      {/* Roles */}
       <section id="roles" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">Built for everyone in your college</h2>
-          <p className="mt-3 text-ink-500">Each person gets a dashboard that fits their role.</p>
+          <h2 className="text-3xl font-bold tracking-tight">Built for everyone on campus</h2>
+          <p className="mt-3 text-ink-500">Each person gets tools that fit their role.</p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ROLES.map((r) => (
@@ -104,10 +136,11 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Features */}
       <section id="features" className="scroll-mt-20 border-y border-ink-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight">Everything your college needs</h2>
+            <h2 className="text-3xl font-bold tracking-tight">Everything your campus needs</h2>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
@@ -125,21 +158,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-center text-3xl font-bold tracking-tight">Get started in three steps</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div key={s.n} className="card p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
-                {s.n}
-              </span>
-              <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm text-ink-500">{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
+      {/* Security */}
       <section id="security" className="scroll-mt-20 bg-ink-900">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-2">
           <div>
@@ -165,8 +184,9 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* CTA */}
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-        <h2 className="text-3xl font-bold tracking-tight">Ready to bring your college together?</h2>
+        <h2 className="text-3xl font-bold tracking-tight">Ready to bring your campus together?</h2>
         <Link to="/register" className="btn btn-primary mt-8 px-6 py-3 text-base shadow-lift">
           Create free account
         </Link>
