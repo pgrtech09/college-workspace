@@ -7,6 +7,7 @@ import ThemeToggle from '../ui/ThemeToggle.jsx'
 const BASE = import.meta.env.BASE_URL
 
 const LINKS = [
+  { href: BASE + '#dashboards', label: 'Dashboards' },
   { href: BASE + '#roles', label: 'Roles' },
   { href: BASE + '#features', label: 'Features' },
   { href: BASE + '#security', label: 'Security' },
