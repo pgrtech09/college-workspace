@@ -103,6 +103,7 @@ export default function Register() {
       details.department = department.trim()
       details.year_of_study = Number(year)
       details.semester = Number(semester)
+      details.section = section.trim()
       details.batch = batchStart + '-' + (Number(batchStart) + 4)
     } else {
       details.employee_id = loginId.trim()
@@ -193,8 +194,7 @@ export default function Register() {
                 <input id="dob" type="date" required max={todayIso()} value={dob}
                   onChange={(e) => setDob(e.target.value)} className="input" />
                 <p className="mt-1 text-xs text-ink-500">
-                  Your date of birth in DDMMYYYY format (for example 05032006) is your first password. You
-                  can change it after you log in.
+                  Your date of birth in DDMMYYYY format (for example 05032006) is your password.
                 </p>
               </div>
             )}
@@ -217,6 +217,11 @@ export default function Register() {
                     ))}
                   </select>
                 </div>
+                <div>
+                  <label htmlFor="section" className="label">Section</label>
+                  <input id="section" type="text" required maxLength={20} value={section}
+                    onChange={(e) => setSection(e.target.value)} placeholder="e.g. A" className="input" />
+                </div>
                 {isStudent && (
                   <div>
                     <label htmlFor="sem" className="label">Semester</label>
@@ -225,13 +230,6 @@ export default function Register() {
                         <option key={s} value={s}>Semester {s}</option>
                       ))}
                     </select>
-                  </div>
-                )}
-                {type === 'incharge' && (
-                  <div>
-                    <label htmlFor="section" className="label">Section</label>
-                    <input id="section" type="text" required maxLength={20} value={section}
-                      onChange={(e) => setSection(e.target.value)} placeholder="e.g. A" className="input" />
                   </div>
                 )}
               </div>
