@@ -1,20 +1,18 @@
 import EmptyState from '../components/ui/EmptyState.jsx'
 import StatCard from '../components/ui/StatCard.jsx'
-import { useRolePreview } from '../app/providers/RolePreviewProvider.jsx'
+import { useAuth } from '../app/providers/AuthProvider.jsx'
 import { DASHBOARDS } from '../config/dashboards.js'
 import { roleLabel } from '../config/navigation.js'
 
 export default function Dashboard() {
-  const { role } = useRolePreview()
+  const { profile } = useAuth()
+  const role = profile && profile.role_type ? profile.role_type : 'student'
   const config = DASHBOARDS[role] || DASHBOARDS.student
+  const firstName = profile && profile.full_name ? profile.full_name.split(' ')[0] : ''
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-        <strong>Layout preview.</strong> This shows the {roleLabel(role)} dashboard design. It has no
-        real college data yet. Real roles and data arrive in the next phases.
-      </div>
-
+      {firstName && <p className="text-sm text-ink-500">Hello, {firstName}</p>}
       <h1 className="text-2xl font-bold">{roleLabel(role)} dashboard</h1>
       <p className="mt-1 text-sm text-ink-500">{config.tagline}</p>
 
