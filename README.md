@@ -1,7 +1,6 @@
 # PGR WorkSphere
 
-**One College. One Platform. Every Action.**
-
+**One Campus. One Platform. Every Action.**
 PGR WorkSphere is a College Management and Campus Workspace platform by **PGR Tech**.
 Students, faculty, class in-charges, HODs and college management use one application and
 each sees a dashboard that matches their role, department, class and permissions.
