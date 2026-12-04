@@ -80,6 +80,7 @@ export default function Profile() {
   }
 
   const p = profile || {}
+  const isStudent = p.role_type === 'student'
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -108,13 +109,12 @@ export default function Profile() {
             <Detail label="Department" value={p.department} />
             <Detail label="Year" value={p.year_of_study ? 'Year ' + p.year_of_study : ''} />
             <Detail label="Semester" value={p.semester ? 'Semester ' + p.semester : ''} />
-            <Detail label="Batch" value={p.batch} />
             <Detail label="Section" value={p.section} />
+            <Detail label="Batch" value={p.batch} />
             <Detail label="Subjects" value={p.subjects} />
           </div>
           <p className="mt-4 text-xs text-ink-500">
-            To correct these details, contact your college office. Your role is shown for information
-            and does not give extra access yet.
+            To correct these details, contact your college office.
           </p>
         </div>
       )}
@@ -142,24 +142,33 @@ export default function Profile() {
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       </form>
 
-      <form onSubmit={handlePassword} className="card mt-6 space-y-4 p-6">
-        <h2 className="font-semibold">Change password</h2>
-        <div>
-          <label htmlFor="newpw" className="label">New password</label>
-          <PasswordInput id="newpw" value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="At least 8 characters" minLength={8} autoComplete="new-password" />
+      {isStudent ? (
+        <div className="card mt-6 p-6">
+          <h2 className="font-semibold">Password</h2>
+          <p className="mt-1 text-sm text-ink-500">
+            Your password is your date of birth in DDMMYYYY format.
+          </p>
         </div>
-        <div>
-          <label htmlFor="confirmpw" className="label">Confirm new password</label>
-          <PasswordInput id="confirmpw" value={confirm} onChange={(e) => setConfirm(e.target.value)}
-            placeholder="Type it again" minLength={8} autoComplete="new-password" />
-        </div>
-        <button type="submit" disabled={pwBusy} className="btn btn-secondary">
-          {pwBusy ? 'Saving...' : 'Change password'}
-        </button>
-        {pwMessage && <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{pwMessage}</p>}
-        {pwError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{pwError}</p>}
-      </form>
+      ) : (
+        <form onSubmit={handlePassword} className="card mt-6 space-y-4 p-6">
+          <h2 className="font-semibold">Change password</h2>
+          <div>
+            <label htmlFor="newpw" className="label">New password</label>
+            <PasswordInput id="newpw" value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="At least 8 characters" minLength={8} autoComplete="new-password" />
+          </div>
+          <div>
+            <label htmlFor="confirmpw" className="label">Confirm new password</label>
+            <PasswordInput id="confirmpw" value={confirm} onChange={(e) => setConfirm(e.target.value)}
+              placeholder="Type it again" minLength={8} autoComplete="new-password" />
+          </div>
+          <button type="submit" disabled={pwBusy} className="btn btn-secondary">
+            {pwBusy ? 'Saving...' : 'Change password'}
+          </button>
+          {pwMessage && <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{pwMessage}</p>}
+          {pwError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{pwError}</p>}
+        </form>
+      )}
     </div>
   )
 }
