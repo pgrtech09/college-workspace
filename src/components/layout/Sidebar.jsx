@@ -2,7 +2,15 @@ import { NavLink } from 'react-router-dom'
 import Logo from '../ui/Logo.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const BUILT = ['/app', '/app/profile']
+const BUILT = [
+  '/app', 
+  '/app/profile',
+  '/app/departments',
+  '/app/classes',
+  '/app/subjects',
+  '/app/people',
+  '/app/activity',
+]
 
 export default function Sidebar({ sections, open, onClose, roleLabel, onLogout }) {
   return (
