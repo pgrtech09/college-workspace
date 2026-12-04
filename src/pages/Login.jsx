@@ -76,7 +76,7 @@ export default function Login() {
                 autoComplete="current-password"
               />
               <p className="mt-1 text-xs text-ink-500">
-                Students: your password is your date of birth as DDMMYYYY, until you change it.
+               Students: your password is your date of birth as DDMMYYYY.
               </p>
             </div>
             <button type="submit" disabled={busy || !isSupabaseConfigured} className="btn btn-primary w-full">
