@@ -5,8 +5,33 @@ import { DASHBOARDS } from '../config/dashboards.js'
 import { roleLabel } from '../config/navigation.js'
 
 export default function Dashboard() {
-  const { profile } = useAuth()
-  const role = profile && profile.role_type ? profile.role_type : 'student'
+  const { profile, membership, membershipLoading } = useAuth()
+
+  if (membershipLoading) {
+    return <p className="text-sm text-ink-500">Loading...</p>
+  }
+
+  if (!membership) {
+    const requested = profile && profile.role_type ? roleLabel(profile.role_type) : ''
+    return (
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-2xl font-bold">Welcome to PGR WorkSphere</h1>
+        <div className="card mt-6">
+          <EmptyState
+            icon="shield"
+            title="Waiting for your role"
+            text={
+              'College Management has not assigned your role yet.' +
+              (requested ? ' You asked to join as: ' + requested + '.' : '') +
+              ' You will get a notification when it is done.'
+            }
+          />
+        </div>
+      </div>
+    )
+  }
+
+  const role = membership.role
   const config = DASHBOARDS[role] || DASHBOARDS.student
   const firstName = profile && profile.full_name ? profile.full_name.split(' ')[0] : ''
 
