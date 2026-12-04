@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Logo from '../components/ui/Logo.jsx'
 import PasswordInput from '../components/ui/PasswordInput.jsx'
 import { dobToPassword, useAuth } from '../app/providers/AuthProvider.jsx'
-import { isSupabaseConfigured } from '../lib/supabaseClient.js'
+import { isSupabaseConfigured, supabase } from '../lib/supabaseClient.js'
 
 const TYPES = [
   { id: 'student', label: 'Student' },
@@ -26,6 +26,9 @@ export default function Register() {
   const { signUp, isIdTaken, session } = useAuth()
   const navigate = useNavigate()
 
+  const [departments, setDepartments] = useState([])
+  const [classes, setClasses] = useState([])
+
   const [type, setType] = useState('student')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -33,11 +36,13 @@ export default function Register() {
   const [loginId, setLoginId] = useState('')
   const [fatherName, setFatherName] = useState('')
   const [dob, setDob] = useState('')
+  const [deptId, setDeptId] = useState('')
+  const [classId, setClassId] = useState('')
   const [department, setDepartment] = useState('')
   const [year, setYear] = useState('1')
+  const [section, setSection] = useState('')
   const [semester, setSemester] = useState('1')
   const [batchStart, setBatchStart] = useState(String(thisYear))
-  const [section, setSection] = useState('')
   const [subjects, setSubjects] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -45,10 +50,30 @@ export default function Register() {
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
 
+  useEffect(() => {
+    if (!supabase) return
+    let cancelled = false
+    Promise.all([
+      supabase.from('departments').select('id, name').order('name'),
+      supabase.from('classes').select('id, department_id, year, section').order('year').order('section'),
+    ]).then(([d, c]) => {
+      if (cancelled) return
+      setDepartments(d.error ? [] : d.data || [])
+      setClasses(c.error ? [] : c.data || [])
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   if (session) return <Navigate to="/app" replace />
 
   const isStudent = type === 'student'
+  const needsDept = isStudent || type === 'incharge' || type === 'hod'
+  const needsClass = isStudent || type === 'incharge'
+  const dropdowns = departments.length > 0
   const mismatch = !isStudent && confirm.length > 0 && password !== confirm
+  const classOptions = classes.filter((c) => c.department_id === deptId)
 
   function changeType(next) {
     setType(next)
@@ -96,24 +121,38 @@ export default function Register() {
       full_name: fullName.trim(),
       phone: phone.trim(),
     }
+
+    if (needsDept) {
+      if (dropdowns) {
+        const dept = departments.find((d) => d.id === deptId)
+        details.department = dept ? dept.name : ''
+        details.department_id = deptId
+        if (needsClass) {
+          const cls = classes.find((c) => c.id === classId)
+          if (cls) {
+            details.class_id = cls.id
+            details.year_of_study = cls.year
+            details.section = cls.section
+          }
+        }
+      } else {
+        details.department = department.trim()
+        if (needsClass) {
+          details.year_of_study = Number(year)
+          details.section = section.trim()
+        }
+      }
+    }
+
     if (isStudent) {
       details.roll_number = loginId.trim()
       details.father_name = fatherName.trim()
       details.dob = dob
-      details.department = department.trim()
-      details.year_of_study = Number(year)
       details.semester = Number(semester)
-      details.section = section.trim()
       details.batch = batchStart + '-' + (Number(batchStart) + 4)
     } else {
       details.employee_id = loginId.trim()
       if (type === 'faculty') details.subjects = subjects.trim()
-      if (type === 'incharge') {
-        details.department = department.trim()
-        details.year_of_study = Number(year)
-        details.section = section.trim()
-      }
-      if (type === 'hod') details.department = department.trim()
     }
 
     const { data, error: err } = await signUp(email.trim(), pass, details)
@@ -159,6 +198,13 @@ export default function Register() {
             ))}
           </div>
 
+          {!isStudent && (
+            <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+              Staff roles are assigned by College Management. After you register you will see a
+              "waiting for role" screen until your role is assigned.
+            </p>
+          )}
+
           {!isSupabaseConfigured && (
             <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
               Supabase keys are missing. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under GitHub
@@ -199,50 +245,86 @@ export default function Register() {
               </div>
             )}
 
-            {(isStudent || type === 'incharge' || type === 'hod') && (
+            {needsDept && dropdowns && (
               <div>
                 <label htmlFor="dept" className="label">Department</label>
-                <input id="dept" type="text" required maxLength={100} value={department}
-                  onChange={(e) => setDepartment(e.target.value)} placeholder="e.g. Computer Science" className="input" />
+                <select id="dept" required value={deptId}
+                  onChange={(e) => {
+                    setDeptId(e.target.value)
+                    setClassId('')
+                  }}
+                  className="input">
+                  <option value="">Choose your department</option>
+                  {departments.map((d) => (
+                    <option key={d.id} value={d.id}>{d.name}</option>
+                  ))}
+                </select>
               </div>
             )}
 
-            {(isStudent || type === 'incharge') && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="year" className="label">Year</label>
-                  <select id="year" value={year} onChange={(e) => setYear(e.target.value)} className="input">
-                    {[1, 2, 3, 4].map((y) => (
-                      <option key={y} value={y}>Year {y}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="section" className="label">Section</label>
-                  <input id="section" type="text" required maxLength={20} value={section}
-                    onChange={(e) => setSection(e.target.value)} placeholder="e.g. A" className="input" />
-                </div>
-                {isStudent && (
-                  <div>
-                    <label htmlFor="sem" className="label">Semester</label>
-                    <select id="sem" value={semester} onChange={(e) => setSemester(e.target.value)} className="input">
-                      {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
-                        <option key={s} value={s}>Semester {s}</option>
-                      ))}
-                    </select>
-                  </div>
+            {needsClass && dropdowns && (
+              <div>
+                <label htmlFor="class" className="label">Class</label>
+                <select id="class" required value={classId} onChange={(e) => setClassId(e.target.value)}
+                  disabled={!deptId} className="input">
+                  <option value="">{deptId ? 'Choose your year and section' : 'Choose a department first'}</option>
+                  {classOptions.map((c) => (
+                    <option key={c.id} value={c.id}>Year {c.year} · Section {c.section}</option>
+                  ))}
+                </select>
+                {deptId && classOptions.length === 0 && (
+                  <p className="mt-1 text-xs text-amber-700">
+                    No classes in this department yet. Ask College Management to create them.
+                  </p>
                 )}
               </div>
             )}
 
+            {needsDept && !dropdowns && (
+              <>
+                <div>
+                  <label htmlFor="deptText" className="label">Department</label>
+                  <input id="deptText" type="text" required maxLength={100} value={department}
+                    onChange={(e) => setDepartment(e.target.value)} placeholder="e.g. Computer Science" className="input" />
+                </div>
+                {needsClass && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="year" className="label">Year</label>
+                      <select id="year" value={year} onChange={(e) => setYear(e.target.value)} className="input">
+                        {[1, 2, 3, 4].map((y) => (
+                          <option key={y} value={y}>Year {y}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="section" className="label">Section</label>
+                      <input id="section" type="text" required maxLength={20} value={section}
+                        onChange={(e) => setSection(e.target.value)} placeholder="e.g. A" className="input" />
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
             {isStudent && (
-              <div>
-                <label htmlFor="batch" className="label">Batch</label>
-                <select id="batch" value={batchStart} onChange={(e) => setBatchStart(e.target.value)} className="input">
-                  {BATCH_STARTS.map((b) => (
-                    <option key={b} value={b}>{b} to {b + 4}</option>
-                  ))}
-                </select>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="sem" className="label">Semester</label>
+                  <select id="sem" value={semester} onChange={(e) => setSemester(e.target.value)} className="input">
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+                      <option key={s} value={s}>Semester {s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="batch" className="label">Batch</label>
+                  <select id="batch" value={batchStart} onChange={(e) => setBatchStart(e.target.value)} className="input">
+                    {BATCH_STARTS.map((b) => (
+                      <option key={b} value={b}>{b} to {b + 4}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
             )}
 
