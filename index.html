@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/pgr-worksphere/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#4F46E5" />
+    <meta
+      name="description"
+      content="PGR WorkSphere by PGR Tech: One College. One Platform. Every Action."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>PGR WorkSphere | One College. One Platform. Every Action.</title>
+    <script>
+      try {
+        var saved = localStorage.getItem('pgr_theme');
+        var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <p style="font-family: sans-serif; padding: 24px; color: #475569;">Loading PGR WorkSphere...</p>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
