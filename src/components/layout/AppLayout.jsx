@@ -5,9 +5,8 @@ import BottomNav from './BottomNav.jsx'
 import Icon from '../ui/Icon.jsx'
 import ThemeToggle from '../ui/ThemeToggle.jsx'
 import NotificationBell from '../ui/NotificationBell.jsx'
-import { useRolePreview } from '../../app/providers/RolePreviewProvider.jsx'
 import { isProfileComplete, useAuth } from '../../app/providers/AuthProvider.jsx'
-import { ROLES, getBottomItems, getSections, roleLabel } from '../../config/navigation.js'
+import { getBottomItems, getSections, roleLabel } from '../../config/navigation.js'
 
 function getInitials(name, email) {
   const source = (name || email || '?').trim()
@@ -18,12 +17,21 @@ function getInitials(name, email) {
 
 export default function AppLayout() {
   const [open, setOpen] = useState(false)
-  const { role, setRole } = useRolePreview()
   const { user, profile, profileLoading, signOut } = useAuth()
   const navigate = useNavigate()
 
+  const role = profile && profile.role_type ? profile.role_type : 'student'
   const displayName = profile && profile.full_name ? profile.full_name : user ? user.email : 'User'
-  const passwordChanged = Boolean(user && user.user_metadata && user.user_metadata.password_changed)
+  const classLine =
+    profile && profile.role_type === 'student'
+      ? [
+          profile.department,
+          profile.year_of_study ? 'Year ' + profile.year_of_study : '',
+          profile.section ? 'Section ' + profile.section : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : ''
 
   async function handleLogout() {
     await signOut()
@@ -52,19 +60,8 @@ export default function AppLayout() {
               <Icon name="menu" />
             </button>
             <div className="min-w-0">
-              <p className="text-xs font-medium uppercase tracking-wider text-ink-400">Preview as</p>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="max-w-[200px] truncate rounded-md border-0 bg-transparent p-0 pr-6 text-sm font-semibold text-ink-900 focus:outline-none focus:ring-0"
-                aria-label="Preview as role"
-              >
-                {ROLES.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.label}
-                  </option>
-                ))}
-              </select>
+              <p className="text-xs font-medium uppercase tracking-wider text-ink-400">{roleLabel(role)}</p>
+              {classLine && <p className="truncate text-sm font-semibold text-ink-900">{classLine}</p>}
             </div>
           </div>
 
@@ -86,14 +83,6 @@ export default function AppLayout() {
         </header>
 
         <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8">
-          {profile && profile.role_type === 'student' && !passwordChanged && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              <span>Your password is still your date of birth. Please change it to keep your account safe.</span>
-              <Link to="/app/profile" className="font-semibold underline">
-                Change password
-              </Link>
-            </div>
-          )}
           {!profileLoading && profile && !isProfileComplete(profile) && (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
               <span>Complete your profile by adding your name and phone number.</span>
