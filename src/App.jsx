@@ -14,6 +14,7 @@ import Classes from './pages/Classes.jsx'
 import Subjects from './pages/Subjects.jsx'
 import People from './pages/People.jsx'
 import Activity from './pages/Activity.jsx'
+import Teaching from './pages/Teaching.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="subjects" element={<Subjects />} />
           <Route path="people" element={<People />} />
           <Route path="activity" element={<Activity />} />
+          <Route path="teaching" element={<Teaching />} />
           <Route path="*" element={<ComingSoon />} />
         </Route>
       </Route>
