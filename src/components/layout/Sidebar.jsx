@@ -11,8 +11,9 @@ const BUILT = [
   '/app/people',
   '/app/activity',
   '/app/teaching',
+  '/app/timetable',
+  '/app/materials',
 ]
-
 export default function Sidebar({ sections, open, onClose, roleLabel, onLogout }) {
   return (
     <>
