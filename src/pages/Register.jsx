@@ -10,6 +10,7 @@ const TYPES = [
   { id: 'faculty', label: 'Faculty' },
   { id: 'incharge', label: 'Class In-charge' },
   { id: 'hod', label: 'HOD' },
+  { id: 'management', label: 'College Management' },
 ]
 
 const thisYear = new Date().getFullYear()
@@ -178,7 +179,7 @@ export default function Register() {
           <h1 className="text-2xl font-bold">Create your account</h1>
           <p className="mt-1 text-sm text-ink-500">Choose who you are, then fill in your details.</p>
 
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Who are you">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3" role="tablist" aria-label="Who are you">
             {TYPES.map((t) => (
               <button
                 key={t.id}
