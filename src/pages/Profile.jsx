@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react'
 import PasswordInput from '../components/ui/PasswordInput.jsx'
 import { isProfileComplete, useAuth } from '../app/providers/AuthProvider.jsx'
-
-const TYPE_LABEL = {
-  student: 'Student',
-  faculty: 'Faculty',
-  incharge: 'Class In-charge',
-  hod: 'Head of Department',
-}
+import { roleLabel } from '../config/navigation.js'
 
 function Detail({ label, value }) {
   if (!value) return null
@@ -20,7 +14,7 @@ function Detail({ label, value }) {
 }
 
 export default function Profile() {
-  const { user, profile, updateProfile, changePassword } = useAuth()
+  const { user, profile, membership, updateProfile, changePassword } = useAuth()
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
@@ -80,7 +74,9 @@ export default function Profile() {
   }
 
   const p = profile || {}
-  const isStudent = p.role_type === 'student'
+  const realRole = membership ? membership.role : null
+  const isStudent = realRole === 'student' || (!realRole && p.role_type === 'student')
+  const isMgmt = realRole === 'management'
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -93,31 +89,29 @@ export default function Profile() {
         </p>
       )}
 
-      {p.role_type && (
-        <div className="card mt-6 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">Registration details</h2>
-            <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-              {TYPE_LABEL[p.role_type]}
-            </span>
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Detail label="Roll number" value={p.roll_number} />
-            <Detail label="Employee ID" value={p.employee_id} />
-            <Detail label="Father's name" value={p.father_name} />
-            <Detail label="Date of birth" value={p.dob} />
-            <Detail label="Department" value={p.department} />
-            <Detail label="Year" value={p.year_of_study ? 'Year ' + p.year_of_study : ''} />
-            <Detail label="Semester" value={p.semester ? 'Semester ' + p.semester : ''} />
-            <Detail label="Section" value={p.section} />
-            <Detail label="Batch" value={p.batch} />
-            <Detail label="Subjects" value={p.subjects} />
-          </div>
-          <p className="mt-4 text-xs text-ink-500">
-            To correct these details, contact your college office.
-          </p>
+      <div className="card mt-6 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold">Registration details</h2>
+          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+            {realRole ? roleLabel(realRole) : 'Waiting for role'}
+          </span>
         </div>
-      )}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Detail label="Roll number" value={p.roll_number} />
+          <Detail label="Employee ID" value={p.employee_id} />
+          {isStudent && <Detail label="Father's name" value={p.father_name} />}
+          {isStudent && <Detail label="Date of birth" value={p.dob} />}
+          {!isMgmt && <Detail label="Department" value={p.department} />}
+          {!isMgmt && <Detail label="Year" value={p.year_of_study ? 'Year ' + p.year_of_study : ''} />}
+          {!isMgmt && <Detail label="Section" value={p.section} />}
+          {isStudent && <Detail label="Semester" value={p.semester ? 'Semester ' + p.semester : ''} />}
+          {isStudent && <Detail label="Batch" value={p.batch} />}
+          {!isMgmt && <Detail label="Subjects" value={p.subjects} />}
+        </div>
+        <p className="mt-4 text-xs text-ink-500">
+          Your role is assigned by College Management. To correct these details, contact your college office.
+        </p>
+      </div>
 
       <form onSubmit={handleSave} className="card mt-6 space-y-4 p-6">
         <div>
