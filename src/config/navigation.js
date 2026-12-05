@@ -125,6 +125,7 @@ const SECTIONS = {
         { to: '/app/teaching', label: 'Teaching', icon: 'users' },
         { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
         { to: '/app/materials', label: 'Study Materials', icon: 'book' },
+        { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/people', label: 'People and Roles', icon: 'users' },
         { to: '/app/activity', label: 'Activity Log', icon: 'chart' },
         { to: '/app/approvals', label: 'Approvals', icon: 'shield' },
@@ -153,32 +154,32 @@ const BOTTOM = {
   student: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
+    { to: '/app/attendance', label: 'Attendance', icon: 'check' },
     { to: '/app/materials', label: 'Notes', icon: 'book' },
-    { to: '/app/teaching', label: 'Teachers', icon: 'users' },
   ],
   faculty: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
+    { to: '/app/attendance', label: 'Attendance', icon: 'check' },
     { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
     { to: '/app/materials', label: 'Notes', icon: 'book' },
-    { to: '/app/teaching', label: 'Classes', icon: 'building' },
   ],
   incharge: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/people', label: 'Students', icon: 'users' },
+    { to: '/app/attendance', label: 'Attendance', icon: 'check' },
     { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
-    { to: '/app/classes', label: 'Classes', icon: 'building' },
   ],
   hod: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/teaching', label: 'Teaching', icon: 'users' },
     { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
-    { to: '/app/materials', label: 'Notes', icon: 'book' },
+    { to: '/app/attendance', label: 'Attendance', icon: 'check' },
   ],
   management: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/departments', label: 'Depts', icon: 'building' },
     { to: '/app/people', label: 'People', icon: 'users' },
-    { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
+    { to: '/app/attendance', label: 'Attendance', icon: 'check' },
   ],
 }
 
