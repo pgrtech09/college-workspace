@@ -3,13 +3,14 @@ import Logo from '../ui/Logo.jsx'
 import Icon from '../ui/Icon.jsx'
 
 const BUILT = [
-  '/app', 
+  '/app',
   '/app/profile',
   '/app/departments',
   '/app/classes',
   '/app/subjects',
   '/app/people',
   '/app/activity',
+  '/app/teaching',
 ]
 
 export default function Sidebar({ sections, open, onClose, roleLabel, onLogout }) {
