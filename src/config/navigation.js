@@ -25,6 +25,7 @@ const SECTIONS = {
     {
       title: 'Academics',
       items: [
+        { to: '/app/teaching', label: 'My Teachers', icon: 'users' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/timetable', label: 'Timetable', icon: 'calendar' },
         { to: '/app/assignments', label: 'Assignments', icon: 'tasks' },
@@ -47,6 +48,7 @@ const SECTIONS = {
       title: 'Teaching',
       items: [
         { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/teaching', label: 'My Classes', icon: 'building' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/assignments', label: 'Assignments', icon: 'tasks' },
         { to: '/app/submissions', label: 'Submissions', icon: 'inbox' },
@@ -70,6 +72,7 @@ const SECTIONS = {
         { to: '/app/people', label: 'Students', icon: 'users' },
         { to: '/app/classes', label: 'Classes and Sections', icon: 'building' },
         { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/teaching', label: 'Teaching', icon: 'users' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/assignments', label: 'Assignments', icon: 'tasks' },
       ],
@@ -91,6 +94,7 @@ const SECTIONS = {
       items: [
         { to: '/app/classes', label: 'Classes and Sections', icon: 'building' },
         { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/teaching', label: 'Teaching', icon: 'users' },
         { to: '/app/people', label: 'People', icon: 'users' },
         { to: '/app/attendance', label: 'Attendance', icon: 'check' },
         { to: '/app/approvals', label: 'Approvals', icon: 'shield' },
@@ -113,6 +117,7 @@ const SECTIONS = {
         { to: '/app/departments', label: 'Departments', icon: 'building' },
         { to: '/app/classes', label: 'Classes and Sections', icon: 'layers' },
         { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+        { to: '/app/teaching', label: 'Teaching', icon: 'users' },
         { to: '/app/people', label: 'People and Roles', icon: 'users' },
         { to: '/app/activity', label: 'Activity Log', icon: 'chart' },
         { to: '/app/calendar', label: 'Academic Calendar', icon: 'calendar' },
@@ -141,13 +146,14 @@ const BOTTOM = {
   ],
   student: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
+    { to: '/app/teaching', label: 'Teachers', icon: 'users' },
     { to: '/app/assignments', label: 'Work', icon: 'tasks' },
-    { to: '/app/materials', label: 'Notes', icon: 'book' },
     { to: '/app/announcements', label: 'Updates', icon: 'bell' },
   ],
   faculty: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/subjects', label: 'Subjects', icon: 'book' },
+    { to: '/app/teaching', label: 'Classes', icon: 'building' },
     { to: '/app/profile', label: 'Profile', icon: 'user' },
   ],
   incharge: [
@@ -159,7 +165,7 @@ const BOTTOM = {
     { to: '/app', label: 'Home', icon: 'home', end: true },
     { to: '/app/classes', label: 'Classes', icon: 'building' },
     { to: '/app/subjects', label: 'Subjects', icon: 'book' },
-    { to: '/app/people', label: 'People', icon: 'users' },
+    { to: '/app/teaching', label: 'Teaching', icon: 'users' },
   ],
   management: [
     { to: '/app', label: 'Home', icon: 'home', end: true },
