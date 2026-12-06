@@ -20,6 +20,7 @@ import Materials from './pages/Materials.jsx'
 import Attendance from './pages/Attendance.jsx'
 import Assignments from './pages/Assignments.jsx'
 import Announcements from './pages/Announcements.jsx'
+import Leave from './pages/Leave.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -51,6 +52,9 @@ export default function App() {
           <Route path="assignments" element={<Assignments />} />
           <Route path="submissions" element={<Assignments />} />
           <Route path="announcements" element={<Announcements />} />
+          <Route path="leave" element={<Leave />} />
+          <Route path="requests" element={<Leave />} />
+          <Route path="approvals" element={<Leave />} />
           <Route path="*" element={<ComingSoon />} />
         </Route>
       </Route>
