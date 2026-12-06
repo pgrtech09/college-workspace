@@ -16,6 +16,7 @@ const BUILT = [
   '/app/attendance',
   '/app/assignments',
   '/app/submissions',
+  '/app/announcements',
 ]
 
 export default function Sidebar({ sections, open, onClose, roleLabel, onLogout }) {
