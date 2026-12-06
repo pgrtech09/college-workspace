@@ -18,6 +18,7 @@ import Teaching from './pages/Teaching.jsx'
 import Timetable from './pages/Timetable.jsx'
 import Materials from './pages/Materials.jsx'
 import Attendance from './pages/Attendance.jsx'
+import Assignments from './pages/Assignments.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -46,6 +47,8 @@ export default function App() {
           <Route path="timetable" element={<Timetable />} />
           <Route path="materials" element={<Materials />} />
           <Route path="attendance" element={<Attendance />} />
+          <Route path="assignments" element={<Assignments />} />
+          <Route path="submissions" element={<Assignments />} />
           <Route path="*" element={<ComingSoon />} />
         </Route>
       </Route>
