@@ -60,6 +60,7 @@ const SECTIONS = {
       title: 'Campus',
       items: [
         { to: '/app/announcements', label: 'Announcements', icon: 'bell' },
+        { to: '/app/leave', label: 'Leave Requests', icon: 'inbox' },
         { to: '/app/reports', label: 'Reports', icon: 'chart' },
       ],
     },
