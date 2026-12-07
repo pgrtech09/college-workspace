@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import EmptyState from '../components/ui/EmptyState.jsx'
 import { supabase } from '../lib/supabaseClient.js'
 import { useAuth } from '../app/providers/AuthProvider.jsx'
+import StudentAttendanceList from './StudentAttendanceList.jsx'
 
 function todayLocal() {
   const d = new Date()
@@ -532,8 +533,8 @@ export default function Attendance() {
       )}
 
       {role === 'faculty' && <TeacherView />}
-      {role === 'incharge' && (inchargeTab === 'mark' ? <TeacherView /> : <Overview role={role} membership={membership} />)}
-      {(role === 'hod' || role === 'management') && <Overview role={role} membership={membership} />}
+      {role === 'incharge' && (inchargeTab === 'mark' ? <TeacherView /> : <StudentAttendanceList role={role} membership={membership} />)}
+      {(role === 'hod' || role === 'management') && <StudentAttendanceList role={role} membership={membership} />}
     </div>
   )
 }
