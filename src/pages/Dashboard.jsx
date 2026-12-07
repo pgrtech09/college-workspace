@@ -39,6 +39,7 @@ export default function Dashboard() {
 
     async function load() {
       const s = await supabase.rpc('dashboard_stats')
+      const h = await supabase.rpc('attendance_headline')
       const n = await supabase
         .from('notifications')
         .select('id, title, body, created_at, read_at')
@@ -107,7 +108,7 @@ export default function Dashboard() {
 
       if (cancelled) return
       if (s.error) setError(s.error.message)
-      setStats(s.data || {})
+      setStats({ ...(s.data || {}), att_pct: h.data })
       setAlerts(n.data || [])
       setRows(list)
       setLoading(false)
@@ -149,6 +150,9 @@ export default function Dashboard() {
 
   function value(stat) {
     if (!stat.key) return 'Soon'
+    if (stat.key === 'att_pct') {
+    return stats && stats.att_pct !== null && stats.att_pct !== undefined ? stats.att_pct + '%' : 'No data'
+    }
     if (!stats || stats[stat.key] === undefined) return '0'
     return String(stats[stat.key])
   }
