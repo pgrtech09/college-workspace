@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import PasswordInput from '../components/ui/PasswordInput.jsx'
 import { isProfileComplete, useAuth } from '../app/providers/AuthProvider.jsx'
 import { roleLabel } from '../config/navigation.js'
+import NotificationSettings from '../components/ui/NotificationSettings.jsx'
 
 function Detail({ label, value }) {
   if (!value) return null
@@ -135,7 +136,7 @@ export default function Profile() {
         {message && <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       </form>
-
+      <NotificationSettings />
       {isStudent ? (
         <div className="card mt-6 p-6">
           <h2 className="font-semibold">Password</h2>
