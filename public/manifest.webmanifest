@@ -1,0 +1,15 @@
+{
+  "name": "PGR WorkSphere",
+  "short_name": "WorkSphere",
+  "description": "One Campus. One Platform. Every Action.",
+  "start_url": "/college-workspace/app",
+  "scope": "/college-workspace/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#4F46E5",
+  "icons": [
+    { "src": "/college-workspace/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/college-workspace/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/college-workspace/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
